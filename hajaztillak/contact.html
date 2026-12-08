@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تواصل مع فريق حجزتلك أو سجّل ملعبك وأكاديميتك في المنصة.">
+  <title>تواصل معنا | حجزتلك HAJAZTILLAK 🇯🇴</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- 1. مكتبة Supabase أولاً -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- 2. ثم ملف البيانات الخاص بك -->
+<script src="js/data.js"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">نحن هنا لخدمتك</span>
+        <h1>تواصل معنا أو سجّل منشأتك</h1>
+        <p style="color: var(--text-muted);">سواء كنت لاعباً لديك استفسار أو صاحب ملعب/أكاديمية ترغب بالانضمام للمنصة، يسعدنا تواصلك.</p>
+      </div>
+    </section>
+
+    <section class="section" id="partner">
+      <div class="container">
+        <div class="grid-2">
+          <div class="info-panel">
+            <h2 style="font-size: 1.45rem; font-weight: 900; margin-bottom: 0.5rem;">أرسل رسالة أو طلب انضمام منشأة</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">سيقوم فريق حجزتلك بمراجعة رسالتك والتواصل معك في أقرب وقت.</p>
+
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="senderName">الاسم الكامل</label>
+                <input type="text" id="senderName" required placeholder="أدخل اسمك الكامل">
+              </div>
+              <div class="form-group">
+                <label for="senderPhone">رقم الهاتف / واتساب</label>
+                <input type="tel" id="senderPhone" required placeholder="079XXXXXXX" dir="ltr" style="text-align: right;">
+              </div>
+              <div class="form-group">
+                <label for="inquiryType">نوع الطلب</label>
+                <select id="inquiryType">
+                  <option value="venue">تسجيل ملعب رياضي (اشتراك شهري)</option>
+                  <option value="academy">تسجيل أكاديمية رياضية (اشتراك شهري)</option>
+                  <option value="support">استفسار عام أو اقتراح</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="senderCity">المدينة</label>
+                <select id="senderCity">
+                  <option value="عمّان">عمّان</option>
+                  <option value="إربد">إربد</option>
+                  <option value="الزرقاء">الزرقاء</option>
+                  <option value="العقبة">العقبة</option>
+                  <option value="أخرى">محافظة أخرى</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="senderMessage">تفاصيل الرسالة أو المنشأة</label>
+                <textarea id="senderMessage" rows="4" required placeholder="اكتب اسم المنشأة، نوع الرياضة، والموقع..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الطلب</button>
+              <div class="alert-success" id="contactSuccessAlert">
+                ✓ تم استلام طلبك بنجاح! (معاينة واجهة أمامية — جاهزة للربط مع Supabase لحفظ الطلبات).
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="info-panel">
+              <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;">قنوات التواصل المباشر</h2>
+              <ul style="display: flex; flex-direction: column; gap: 1rem; color: var(--text-secondary);">
+                <li>
+                  <strong style="display: block; color: var(--text-primary);">📍 المقر الرئيسي:</strong>
+                  عمّان، المملكة الأردنية الهاشمية
+                </li>
+                <li>
+                  <strong style="display: block; color: var(--text-primary);">📞 الهاتف وواتساب الإدارة:</strong>
+                  <a href="tel:+96281715208" dir="ltr" style="color: var(--accent-neon);">+962 81715208</a>
+                </li>
+                <li>
+                  <strong style="display: block; color: var(--text-primary);">✉️ البريد الإلكتروني:</strong>
+                  <a href="mailto:7ajztlak.jo@gmail.com" class="ltr-en" style="color: var(--accent-neon);">7ajztlak.jo@gmail.com</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="info-panel" style="border-color: var(--border-accent);">
+              <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.65rem;">مزايا انضمام أصحاب الملاعب والأكاديميات</h3>
+              <ul style="display: flex; flex-direction: column; gap: 0.6rem; color: var(--text-secondary); font-size: 0.92rem;">
+                <li>✓ صفحة تعريفية احترافية بصور عالية الجودة ومواصفات كاملة.</li>
+                <li>✓ ظهور في نتائج البحث والفلترة حسب المدينة ونوع الرياضة.</li>
+                <li>✓ أزرار اتصال مباشر وواتساب لتلقي الاستفسارات والحجوزات فوراً.</li>
+                <li>✓ باقة اشتراك شهري واضحة بدون عمولات معقدة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      const alertBox = document.getElementById('contactSuccessAlert');
+      if (form && alertBox) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alertBox.style.display = 'block';
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

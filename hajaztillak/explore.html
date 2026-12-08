@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تصفح وقارن أفضل الملاعب الرياضية في عمّان وإربد والزرقاء والعقبة.">
+  <title>استكشف الملاعب | حجزتلك HAJAZTILLAK 🇯🇴</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- 1. مكتبة Supabase أولاً -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- 2. ثم ملف البيانات الخاص بك -->
+<script src="js/data.js"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">دليل الملاعب والمنشآت</span>
+        <h1>استكشف الملاعب في الأردن</h1>
+        <p style="color: var(--text-muted);">ابحث، صفِّ النتائج حسب المدينة أو الرياضة، وقارن بين الملاعب جنباً إلى جنب.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.25rem;">
+      <div class="container">
+        <div class="filter-panel" aria-label="أدوات فلترة الملاعب">
+          <div class="filter-group">
+            <label for="filterKeyword">بحث بالاسم أو الحي</label>
+            <input type="text" id="filterKeyword" class="filter-control" placeholder="ابحث عن ملعب أو منطقة...">
+          </div>
+          <div class="filter-group">
+            <label for="filterCity">المدينة</label>
+            <select id="filterCity" class="filter-control">
+              <option value="all">جميع المدن</option>
+              <option value="عمّان">عمّان</option>
+              <option value="إربد">إربد</option>
+              <option value="الزرقاء">الزرقاء</option>
+              <option value="العقبة">العقبة</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterSport">نوع الرياضة</label>
+            <select id="filterSport" class="filter-control">
+              <option value="all">جميع الرياضات</option>
+              <option value="كرة قدم">كرة قدم</option>
+              <option value="بادل">بادل</option>
+              <option value="كرة سلة">كرة سلة</option>
+              <option value="تنس أرضي">تنس أرضي</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterMaxPrice">الحد الأقصى للسعر (د.أ/ساعة)</label>
+            <input type="number" id="filterMaxPrice" class="filter-control" placeholder="مثال: 25" min="5" max="200">
+          </div>
+          <button type="button" id="resetFiltersBtn" class="btn btn-ghost" style="height: 44px;">إعادة ضبط</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+          <p id="resultsCount" style="color: var(--text-secondary); font-weight: 700;">جاري تحميل الملاعب...</p>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">تلميح: اضغط على (+ قارن) في أي بطاقة لمقارنة حتى 3 ملاعب.</span>
+        </div>
+
+        <div class="grid-3" id="explore-stadiums-grid"></div>
+      </div>
+    </section>
+
+    <!-- Floating Compare Drawer -->
+    <div class="compare-drawer" id="compareDrawer">
+      <span id="compareCountText" style="font-weight: 700; font-size: 0.92rem;"></span>
+      <button type="button" class="btn btn-primary btn-sm" id="openCompareModalBtn">مقارنة الآن</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearCompareBtn">مسح</button>
+    </div>
+
+    <!-- Compare Modal -->
+    <div class="modal-backdrop" id="compareModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+      <div class="modal-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 id="compareModalTitle" style="font-size: 1.35rem; font-weight: 900;">مقارنة الملاعب المختارة</h2>
+          <button type="button" id="closeCompareModalBtn" class="btn btn-ghost btn-sm">✕ إغلاق</button>
+        </div>
+        <div id="compareModalBody"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stadiums.js"></script>
+</body>
+</html>

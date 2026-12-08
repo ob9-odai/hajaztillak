@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="منصة رقمية أردنية متخصصة في اكتشاف الملاعب الرياضية والأكاديميات ومقارنة مواصفاتها وأسعارها.">
+  <title>حجزتلك | HAJAZTILLAK 🇯🇴 — ملعبك أقرب مما تتخيل</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<!-- استدعاء مكتبة Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="assets/images/hero-stadium.jpg" alt="ملعب كرة قدم حديث ليلاً في الأردن">
+      </div>
+      <div class="container hero-content">
+        <div class="hero-badge">🇯🇴 المنصة التقنية الرياضية الأولى في الأردن</div>
+        <h1 class="hero-title">ملعبك القادم <span>يبدأ من هنا</span></h1>
+        <p class="hero-subtitle">
+          اكتشف أفضل الملاعب الرياضية والأكاديميات في عمّان، إربد، الزرقاء، والعقبة. قارن المواصفات والأسعار وتواصل مباشرة مع أصحاب المنشآت بكل سهولة.
+        </p>
+
+        <form class="hero-search-box" id="heroSearchForm" aria-label="البحث السريع عن ملعب">
+          <div class="search-field">
+            <label for="heroKeyword">اسم الملعب أو المنطقة</label>
+            <input type="text" id="heroKeyword" placeholder="مثال: دابوق، عبدون، خماسي...">
+          </div>
+          <div class="search-field">
+            <label for="heroCity">المدينة</label>
+            <select id="heroCity">
+              <option value="all">جميع المدن</option>
+              <option value="عمّان">عمّان</option>
+              <option value="إربد">إربد</option>
+              <option value="الزرقاء">الزرقاء</option>
+              <option value="العقبة">العقبة</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="heroSport">نوع الرياضة</label>
+            <select id="heroSport">
+              <option value="all">جميع الرياضات</option>
+              <option value="كرة قدم">كرة قدم</option>
+              <option value="بادل">بادل</option>
+              <option value="كرة سلة">كرة سلة</option>
+              <option value="تنس أرضي">تنس أرضي</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="padding: 0 2rem; height: 100%; min-height: 54px;">
+            ابحث الآن
+          </button>
+        </form>
+
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <strong>4 مدن</strong>
+            <span>تغطية للمحافظات الرئيسية</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>مقارنة فورية</strong>
+            <span>الأسعار، الأرضيات، والمرافق</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>تواصل مباشر</strong>
+            <span>اتصال وواتساب بدون وسطاء</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Stadiums -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">اختيارات الرياضيين</span>
+            <h2 class="section-title">الملاعب المميزة</h2>
+            <p class="section-desc">استعرض نماذج من الملاعب المجهزة بأحدث الأرضيات وأنظمة الإضاءة الليلية الاحترافية.</p>
+          </div>
+          <a href="explore.html" class="btn btn-outline">عرض جميع الملاعب ←</a>
+        </div>
+
+        <div class="grid-3" id="featured-stadiums-grid"></div>
+      </div>
+    </section>
+
+    <!-- Explore By City -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">تغطية شاملة في المملكة</span>
+          <h2 class="section-title">استكشف حسب المدينة</h2>
+          <p class="section-desc">اختر مدينتك لاستعراض الملاعب والأكاديميات القريبة منك مباشرة.</p>
+        </div>
+
+        <div class="grid-4" id="cities-grid"></div>
+      </div>
+    </section>
+
+    <!-- Sports Academies -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">صناعة أبطال المستقبل</span>
+            <h2 class="section-title">الأكاديميات الرياضية</h2>
+            <p class="section-desc">تعرّف على البرامج التدريبية المعتمدة والفئات العمرية في مختلف الرياضات.</p>
+          </div>
+          <a href="academies.html" class="btn btn-outline">اكتشف الأكاديميات ←</a>
+        </div>
+
+        <div class="grid-3" id="featured-academies-grid"></div>
+      </div>
+    </section>
+
+    <!-- Why Hajaztillak -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">تجربة تقنية متكاملة</span>
+          <h2 class="section-title">لماذا حجزتلك؟</h2>
+          <p class="section-desc">صممنا المنصة لتجعل الوصول إلى المنشآت الرياضية في الأردن أسرع وأكثر وضوحاً.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>سهولة اكتشاف الملاعب</h3>
+            <p>ابحث حسب المدينة ونوع الرياضة والحي خلال ثوانٍ مع عرض واضح للمواصفات والصور.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚖️</div>
+            <h3>مقارنة الخيارات</h3>
+            <p>قارن بين الأسعار، نوع العشب أو الأرضية، الإضاءة، والمرافق قبل اتخاذ قرارك.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📲</div>
+            <h3>الوصول المباشر لأصحاب الملاعب</h3>
+            <p>تواصل بضغطة زر عبر واتساب أو الاتصال الهاتفي المباشر مع إدارة المنشأة.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🇯🇴</div>
+            <h3>منصة أردنية تجمع المجتمع الرياضي</h3>
+            <p>نربط اللاعبين، الفرق، وأولياء الأمور بأفضل الملاعب والأكاديميات في الأردن.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue Owners CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <span class="section-tag">شراكة النمو الرقمي</span>
+            <h2>هل تمتلك ملعباً أو أكاديمية؟</h2>
+            <p>
+              انضم إلى منصة حجزتلك عبر اشتراك شهري مرن، واعرض منشأتك أمام آلاف اللاعبين والمهتمين بالرياضة في الأردن مع صفحة تعريفية متكاملة وروابط تواصل مباشرة.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+            <a href="contact.html#partner" class="btn btn-primary">انضم كشريك الآن</a>
+            <a href="about.html" class="btn btn-ghost">تعرّف على مزايا الاشتراك</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stadiums.js"></script>
+  <script src="js/academies.js"></script>
+</body>
+</html>
